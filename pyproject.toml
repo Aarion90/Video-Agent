@@ -1,0 +1,32 @@
+# Package config
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-agent"
+version = "0.1.0"
+description = "Videos → transcripts → answers with citations"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.60.0",
+    "python-dotenv>=1.2.4",
+    "psutil>=7.2.2",
+    "pydantic>=2.14.4",
+    "certifi>=2026.11.20",
+    "yt-dlp[default]>=2026.11.23",
+    "faster-whisper>=1.2.1",
+    "av>=18.1.1,<19",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "sqlalchemy>=2.1.9",
+    "mlx-lm>=0.32.2; platform_system == 'Darwin'",
+]
+
+[project.scripts]
+va = "video_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

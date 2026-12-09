@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4C9BE8"/><stop offset="0.5" stop-color="#B07AA1"/><stop offset="1" stop-color="#59A14F"/></linearGradient></defs>
+<path fill="url(#g)" opacity="0.35"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 70 Q300 30 600 70 T1200 70 V120 H0 Z;M0 70 Q300 110 600 70 T1200 70 V120 H0 Z;M0 70 Q300 30 600 70 T1200 70 V120 H0 Z"/></path>
+<path fill="url(#g)" opacity="0.6"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 85 Q300 115 600 85 T1200 85 V120 H0 Z;M0 85 Q300 55 600 85 T1200 85 V120 H0 Z;M0 85 Q300 115 600 85 T1200 85 V120 H0 Z"/></path>
+</svg>

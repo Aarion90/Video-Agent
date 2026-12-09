@@ -1,8 +1,25 @@
-# video-agent
+<p align="center"><img src="images/header.svg" alt="Video Agent" width="100%"></p>
 
-**Version:** v1.2 (30/11/2026) · English only: questions and answers
+<p align="center">
 
-## 1. What it does
+![Python-3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Apple Silicon-MLX](https://img.shields.io/badge/Apple_Silicon-MLX-000000?style=for-the-badge&logo=apple&logoColor=white) ![Whisper-large-v3-turbo](https://img.shields.io/badge/Whisper-large--v3--turbo-74AA9C?style=for-the-badge) ![Qwen2.5-14B](https://img.shields.io/badge/Qwen2.5-14B-8E6CEF?style=for-the-badge) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) ![yt-dlp](https://img.shields.io/badge/yt--dlp-F25C54?style=for-the-badge&logo=youtube&logoColor=white)
+
+</p>
+
+<h3 align="center">Video Agent · v1.2</h3>
+
+Give it a **topic**: it finds talks on YouTube, downloads only the audio, transcribes it locally with Whisper and builds a searchable library. Then ask a **question**: it answers **only from that library**, with citations like `[V1 @ 01:39]` and a link that jumps to the right second, and it says *"This is not in the library."* when it does not know. A mentored project with **Leoson Hoay** (MentorCruise).
+
+<table align="center"><tr>
+<td align="center" width="25%"><h2>🎯<br>0.92</h2><sub>hit@5 on the English eval set</sub></td>
+<td align="center" width="25%"><h2>⚡<br>0.05</h2><sub>Whisper real-time factor (mps)</sub></td>
+<td align="center" width="25%"><h2>🏠<br>3 models</h2><sub>LLM, Whisper, embeddings run locally</sub></td>
+<td align="center" width="25%"><h2>🧪<br>0/0/0/0</h2><sub>false refusals · false answers · invalid · unsupported</sub></td>
+</tr></table>
+
+<p align="center"><sub>Measured on one MacBook with small evaluation sets (n = 13), so the numbers are indicative: see the known limitations below.</sub></p>
+
+## 🎬 1. What it does
 
 **Topic → videos → audio → transcription → local library → questions.** It answers only from the library, with citations `[V1 @ mm:ss]` and an `&t=` link to the right second; otherwise it says "This is not in the library.".
 
@@ -10,9 +27,8 @@ It accepts questions **in English only** and always answers and refuses **in Eng
 
 **Local-first** on a MacBook Pro M5 Pro (48 GB): the LLM, Whisper and the embeddings run locally. The only external service with a cost is the browser agent Jev (TypeSafe), with a limit of 18.
 
-A project with Leoson (MentorCruise).
 
-## 2. Flow
+## 🔀 2. Flow
 
 ```mermaid
 flowchart TD
@@ -53,7 +69,7 @@ flowchart TD
 - **`ingest`:** it does only what is missing: transcripts and summaries from the cache, vectors with reuse per text. An error in one video is written to the log, and the run continues.
 - **`ask`:** `in_library` and the valid labels are decided by the **code**, not by the LLM. Since v1.2 the input, the search, the answer and the refusal are all in English: the ranking uses only the question itself (no translation, no el+en).
 
-## 3. Installation
+## ⚙️ 3. Installation
 
 ```zsh
 git clone https://github.com/Aarion90/Video-Agent.git
@@ -101,7 +117,7 @@ uv venv --python 3.12 --seed vendor/bu-venv
 vendor/bu-venv/bin/pip install "browser-use==0.13.14"
 ```
 
-## 4. Usage
+## ▶️ 4. Usage
 
 ```zsh
 va status                         # settings (without keys), budget, counts, server
@@ -189,7 +205,7 @@ $ va ask "Why do computer-use agents need vision?" — asked in Greek  # 0.4″ 
 Please ask your question in English.
 ```
 
-## 5. Environment variables
+## 🔑 5. Environment variables
 
 Names only, **never key values**. The keys go into `.env` at the root of the project (`chmod 600`, in `.gitignore`). `.env` is written **only** by the user. `.env.example` has the names, without values.
 
@@ -210,7 +226,7 @@ Names only, **never key values**. The keys go into `.env` at the root of the pro
 
 `va status` shows only whether each key exists (`has_llm_key`, `has_typesafe_key`: `True`/`False`), never the value.
 
-## 6. Data (`data/`)
+## 🗂️ 6. Data (`data/`)
 
 The **files are the source of truth**. The functions read from them, not from variables in memory. The whole `data/` is in `.gitignore`.
 
@@ -235,7 +251,7 @@ The **files are the source of truth**. The functions read from them, not from va
   - `retrieval_v2_en.jsonl` (v1.2): 13 hand-written questions in natural English, on the same chunks.
 - `data/lora/`: the pairs for LoRA (§9).
 
-## 7. Decisions with measurements
+## 📊 7. Decisions with measurements
 
 | decision | measurement |
 |---|---|
@@ -253,7 +269,7 @@ The **files are the source of truth**. The functions read from them, not from va
 | **English only** (v1.2): input, search, answers, evaluation, LoRA | Greek questions → `Please ask your question in English.` with 0 searches and 0 LLM calls (4/4) · 6 `TESTS` in English **0/0/0/0** · hit@5 on the English set **0.92** (target ≥ 0.92) · `retrieval_v2_en` hit@5 0.85 · `qa_en.jsonl` 15 pairs (8 + 7), 0 Greek characters |
 | Regression on the 6 `TESTS` | false refusals / false answers / invalid / unsupported = **0/0/0/0**, with 49 **and** 85 chunks, and again in v1.2 |
 
-## 8. Known limitations
+## ⚠️ 8. Known limitations
 
 Everything was measured on this MacBook, with small n. The numbers are **indicative**.
 
@@ -266,7 +282,7 @@ Everything was measured on this MacBook, with small n. The numbers are **indicat
 - **Supported ≠ answers.** `check_answer` checks that every label and every phrase is supported by the cited chunks, **not** that the answer answers the question. In v1.1 the "loop" question was answered with take control / JavaScript instead of the 4 phases and passed the check; in v1.2, with the English question, it is answered with the 4 phases, but the check would not have seen the difference.
 - **The choice of the 14B rests on Greek answers, judged by an LLM.** That comparison was about Greek answers, it was judged by an LLM, not by a person, and 2/8 pairs were not blind. No comparison has been made on English answers.
 
-## 9. Data for LoRA (v2)
+## 🧪 9. Data for LoRA (v2)
 
 One JSON per line, in the chat format `{"messages": [system, user, assistant]}` (each message `{"role", "content"}`), with the **same** prompt as production.
 
@@ -285,7 +301,7 @@ One JSON per line, in the chat format `{"messages": [system, user, assistant]}` 
 
 The **"teacher"** of v2 will be an API (with a key, within the budget) or an **English open model**, run locally; the targets and the human evaluation set will be **in English**.
 
-## 10. Security
+## 🔒 10. Security
 
 - **Keys only in `.env`** (`chmod 600`). `data/`, `vendor/`, `.venv/` are in `.gitignore` too. The code reads the keys at the moment of use, and they do not go into constants or logs.
 - **SSL never without verification.** The certificate check is always made with certifi, and `nocheckcertificate` is never used. A site with a certificate error → `skipped: ssl`, and it is **not** sent to an agent.
@@ -299,7 +315,7 @@ The **"teacher"** of v2 will be an API (with a key, within the budget) or an **E
 - **The subprocesses (jev, browser-use) run with a clean environment.** `VIRTUAL_ENV`, `PYTHONPATH`, `PYTHONHOME` and every `*_API_KEY` / `*_TOKEN` / `*_SECRET` are removed, except `TYPESAFE_API_KEY`, which is passed only to jev. In browser-use telemetry is off (`ANONYMIZED_TELEMETRY=false`) and `enable_default_extensions=False` applies.
 - The LLM server listens only on `127.0.0.1`. Nothing is deleted automatically: neither the catalog nor the cache entries.
 
-## 11. v2 (next steps)
+## 🚀 11. v2 (next steps)
 
 - **LoRA with a teacher**: an API or an English open model, with English targets (§9).
 - **An English human evaluation set**, written by a person, not by an LLM, and larger than n = 13.
@@ -311,3 +327,9 @@ The **"teacher"** of v2 will be an API (with a key, within the budget) or an **E
 - **`scripts/`** for `bu_run.py` / `jev_browser_run.py`. Today they are in `src/`, which the editable `.pth` puts on the path in full.
 - **`collect` should fill `n`:** when a video is cut for its duration, continue to the next candidates (in one test run, 2 of 3).
 - **A new measurement of the floor** with a larger library.
+
+
+<p align="center"><img src="images/footer.svg" width="100%"></p>
+
+<p align="center"><sub>A mentored project with <b>Leoson Hoay</b> (MentorCruise).<br>
+Made by <b>Angelos Stavrakoglou</b> · <a href="https://www.linkedin.com/in/angelos-stavrakoglou">LinkedIn</a> · <a href="https://github.com/Aarion90">more projects</a></sub></p>
